@@ -5,3 +5,6 @@ GALEprot (GPU Accelerated Lattice Evolution of Proteins) is a library that uses 
 [API Specification](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification)
 
 [Examples](https://github.com/kzeldovich/galeprot/wiki/GALEprot-examples)
+
+**Reference:**
+S.V. Venev, K.B. Zeldovich, _Massively parallel protein threading using GPU_, in preparation.
