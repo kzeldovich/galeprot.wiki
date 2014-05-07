@@ -1,0 +1,1 @@
+The two examples supplied with GALEprot demonstrate how to use it to fold lattice proteins (calculate the average folding free energy and probability to be in the native state as function of temperature), and design lattice proteins with desired stability.
