@@ -1,1 +1,1 @@
-(ZZZ)[https://github.com/kzeldovich/galeprot/wiki/GALEprot-examples]
+[Examples](https://github.com/kzeldovich/galeprot/wiki/GALEprot-examples)
