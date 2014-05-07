@@ -4,6 +4,8 @@ GALEprot (GPU Accelerated Lattice Evolution of Proteins) is a library that uses 
 
 [Source code](https://github.com/kzeldovich/galeprot)
 
+[Performance](https://github.com/kzeldovich/galeprot/wiki/performance)
+
 [API Specification](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification)
 
 [Examples](https://github.com/kzeldovich/galeprot/wiki/GALEprot-examples)
