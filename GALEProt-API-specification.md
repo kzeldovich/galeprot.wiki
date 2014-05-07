@@ -4,7 +4,8 @@ GALEProt API defines a C-struct `GALE_Data` that contains all parameters and poi
 This function intitalizes the GALEProt library and must be called one time before any GALEProt calls. This function allocates the `gd` struct instance and checks if there is a compatible nvidia GPU available.
 
 ### `void galeprot_load_forcefield(GALE_Data *gd, const char *fname)`
-This function loads a matrix of pairwise interaction energies between 20 amino acid types ([MJ96 matrix](http://www.sciencedirect.com/science/article/pii/S002228369690114X) for example). Second argument of the function is the file name with the matrix (force field). The following 3 column file format is expected `C L -2.33\n`: first 2 entries are space separated amino acid types, and the 3rd one is the energy of a given pair. The force field must be symmetric, so that  `C L` and `L C` pairs have the same interaction energy. There must be 190 <= rows <= 400 in the file covering all possible amino acid pairs. This function does force field host and device memory allocations and copying. 
+This function loads a matrix of pairwise interaction energies between 20 amino acid types ([MJ96 matrix](http://www.sciencedirect.com/science/article/pii/S002228369690114X) for example). Second argument of the function is the file name with the matrix (force field). The following 3 column file format is expected *`C L -2.33`
+*`I R -1.50` : first 2 entries are space separated amino acid types, and the 3rd one is the energy of a given pair. The force field must be symmetric, so that  `C L` and `L C` pairs have the same interaction energy. There must be 190 <= rows <= 400 in the file covering all possible amino acid pairs. This function does force field host and device memory allocations and copying. 
 
 ### `void galeprot_load_contactmap(GALE_Data *gd, const char *fname, int num_conf)`
 This function loads [contact maps](http://en.wikipedia.org/wiki/Protein_contact_map) for `num_conf` [lattice protein](http://en.wikipedia.org/wiki/Lattice_protein) conformations from the file `fname`. 3 column format of the file is expected `0 16 26`: first entry is the conformation index, 2 latter entries are the indexes of contacting residues in the protein sequence (zero based numbering is assumed for residues in sequences). All entries for a given protein structure must go uninterrupted in the file, and zero based consecutive numbering of the protein conformations is expected (structure with indexes `0` to  `num_conf-1` are read, structures with greater indexes are neglected). This function analyses loaded conformational space and translates contact maps into a compressed format that is used later on for lattice protein folding on the GPU. This function does all necessary host and device memory allocations and copying.
@@ -20,7 +21,6 @@ This function sets the size of the chunk of the sequence pairs being processed o
 
 ### `void gale_set_report_level(GALE_Data *gd, int report_level)`
 This function sets the level of messages being printed by galeprot function calls in the course of a program. There are 4 `report_level` values available `GALE_REPORTS_QUIET, GALE_REPORTS_DEFAULT, GALE_REPORTS_VERBOSE, GALE_REPORTS_DEBUG`, with the `GALE_REPORTS_DEFAULT ` being the default level. This functions can be called anytime during the course of the program as many time as needed changing the report level of the downstream galeprot function calls.
-
 
 
 
