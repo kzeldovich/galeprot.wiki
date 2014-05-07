@@ -1,9 +1,9 @@
-GALEProt API defines a C-struct `GALE_Data` that contains all parameters and pointers required for API functioning. All of the API functions requires pointer to `GALE_Data` strcut as a first argument, except for `galeprot_init` and `galeprot_close` functions.
+GALEProt API defines a C-struct `GALE_Data` that contains all parameters and pointers required for API functioning. All of the API functions requires pointer to `GALE_Data` strcut as a first argument, except for `galeprot_init` and `galeprot_close` functions, which require pointer to pointer to `GALE_Data` strcut.
 
-### `galeprot_init(gd **)`
-This intitalizes the GALEProt library and must be called before any GALEProt calls.
+### `galeprot_init(GALE_Data **gd)`
+This function intitalizes the GALEProt library and must be called one time before any GALEProt calls. This function allocates the `gd` struct instance and checks if there is a compatible nvidia GPU available.
 
-### galeprot_load_struct
+### `galeprot_load_forcefield(GALE_Data *,)`
 Zzzzz
 
 `int f=0`
