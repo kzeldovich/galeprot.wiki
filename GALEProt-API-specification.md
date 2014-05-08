@@ -111,8 +111,7 @@ This function sets the whole spectrum per sequence output array `*sbind_array` t
 
 
 
-[jgjhghjg](#1)
-
+[jgjhghjg](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_load_contactmapgale_data-gd-const-char-fname-int-num_conf)
 
 
 
