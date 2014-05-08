@@ -8,10 +8,9 @@ markdown = Redcarpet.new("Hello World!")
 puts markdown.to_html
 ```
 
-[```C
+```C
 float a = 0.0f;
-int *a = (int *)malloc(10*sizeof(int));
-```](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_initgale_data-gd)
+int *a = (int *)malloc(10*sizeof(int));```
 
 
 * [**void galeprot_init(GALE_Data **gd)**](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_initgale_data-gd)
