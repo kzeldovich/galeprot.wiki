@@ -5,7 +5,7 @@ GALEProt API defines a C structure `GALE_Data` that contains all required parame
 * [**void galeprot_init(GALE_Data **gd)**](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_initgale_data-gd)
 * [**void galeprot_load_forcefield(GALE_Data *gd, const char *fname)**](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_load_forcefieldgale_data-gd-const-char-fname)
 
-[ ##### void galeprot_load_contactmap(GALE_Data *gd, const char *fname, int num_conf)](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_load_contactmapgale_data-gd-const-char-fname-int-num_conf)
+[`void galeprot_load_contactmap(GALE_Data *gd, const char *fname, int num_conf)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_load_contactmapgale_data-gd-const-char-fname-int-num_conf)
 
 [`void galeprot_load_bind_faces(GALE_Data *gd, const char *fname, int num_conf, int edge_len)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_load_bind_facesgale_data-gd-const-char-fname-int-num_conf-int-edge_len)
 
