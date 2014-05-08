@@ -57,9 +57,19 @@ This function sets the types of the output values of `galeprot_compute_fold` fun
 
 1st one states for the probability of a [native state](http://en.wikipedia.org/wiki/Native_state) for each protein sequence, 2nd is for index of the protein structure of the native state of each sequence (between 0 and `num_conf`, 3rd is for the [free energy](http://en.wikipedia.org/wiki/Thermodynamic_free_energy) of the proteins, 4th is for the contact energy of sequences in their native states (minimum energy) given in the same units as the force field, 5th is for the complete energy spectrum of each protein sequence. This is a convenience function and it does not allocate any of the arrays, therefore all of the requested output arrays must be allocated explicitly by the user and set with the `galeprot_set_(x)fold` functions, where `x` states for different output types.  **KZ does gale_set_(x)fold set this flag? Is this function optional for a minimum folding example?** See `galeprot_set_(x)fold` description for further details.
 
+##### `void galeprot_set_output_bind(GALE_Data *gd, int output_list)`
+This function sets the types of the output values of `galeprot_compute_bind` function. Available options are:
+
+    GALE_RETURN_PNAT_BIND
+    GALE_RETURN_INDEX_BIND
+    GALE_RETURN_DG_BIND
+    GALE_RETURN_EMIN_BIND
+    GALE_RETURN_SPECTRUM_BIND
+
+1st one states for the probability of the bound native state for each pairs of protein sequences, 2nd is for index of the binding configuration of the native state of each pair of sequences (between `0` and `143`), 3rd is for the binding free energy of the protein pairs, 4th is the lowest bound energy for protein pairs given in the same units as the force field, 5th is for the complete binding energy spectrum (144 entries, states for 6 faces in combination with 6 faces in 4 orientations) of each protein pair. This is a convenience function and it does not allocate any of the arrays, therefore all of the requested output arrays must be allocated explicitly by the user and set with the `galeprot_set_(x)bind` functions, where `x` states for different output types.  **KZ does gale_set_(x)bind set this flag? Is this function optional for a minimum binding example?** See `galeprot_set_(x)bind` description for further details.
+
 ##### `void galeprot_set_seqarray(GALE_Data *gd, unsigned char *seqarray, int seqlen, int num_seq)`
 This function sets the array with sequences that will be processed on the device. The array with `num_seq` sequences of `seqlen` length each must be allocated by the user before calling this function. The `unsigned char *seqarray` is expected to be in an indexed form, i.e., instead of 20-letter amino acid code there must be numbers from `0..19` corresponding to the list of amino acids in a following order: `CMFILVWYAGTSNQDEHRKP`, so that sequence `CILKPWM...` represented as `{0,3,4,18,19,6,2,...}`. Gaps are allowed, and must be coded with the index `20`. "Interaction energy" with the gap is hardcoded as `0.0f` in the force field matrix. It is user's responsibility to deallocate host array referred here as `*seqarray`.
-
 
 ##### `void gale_set_bind_pairs(GALE_Data *gd, int *seq_pairs, int *conf_pairs, int num_pairs)`
 This function sets the array `int *seq_pairs` with indexes of the sequences (indexes in `*seqarray` array, see `galeprot_set_seqarray ` description for details) that needs to bound together in pairs, and the array `int *conf_pairs` of corresponding lattice protein conformations. Number of pairs `num_pairs` must be explicitly provided as the last argument of this function, but it is user's responsibility to ensure that there are exactly `num_pairs` pairs of indexes both in `*seq_pairs` and in  `*conf_pairs`. It is also user's responsibility to ensure that neither of indexes in `*seq_pairs` exceed `num_seq`, and that neither of indexes in `*conf_pairs` exceed `num_conf`.
