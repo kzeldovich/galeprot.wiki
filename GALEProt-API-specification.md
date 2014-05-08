@@ -75,12 +75,11 @@ This function sets the array with sequences that will be processed on the device
 This function sets the array `int *seq_pairs` with indexes of the sequences (indexes in `*seqarray` array, see `galeprot_set_seqarray ` description for details) that needs to bound together in pairs, and the array `int *conf_pairs` of corresponding lattice protein conformations. Number of pairs `num_pairs` must be explicitly provided as the last argument of this function, but it is user's responsibility to ensure that there are exactly `num_pairs` pairs of indexes both in `*seq_pairs` and in  `*conf_pairs`. It is also user's responsibility to ensure that neither of indexes in `*seq_pairs` exceed `num_seq`, and that neither of indexes in `*conf_pairs` exceed `num_conf`.
 
 
+##### `void gale_set_pfold(GALE_Data *gd, float *pfold_array)`
+This function sets the probability of a native state output array `*pfold_array` for the computation results. The `*pfold_array` array must be user allocated on the host prior to the call of this function. The size of the array is expected to be `num_seq`, as number of native state probabilities correspond to the number of provided sequences (it is user's responsibility to ensure the match of the array size). Call of this function also sets the 
 
 
-
-
-
-
+void galeprot_set_output_fold
 
 
 
