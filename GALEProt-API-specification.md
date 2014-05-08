@@ -62,7 +62,7 @@ This function sets the array with sequences that will be processed on the device
 
 
 ##### `void gale_set_bind_pairs(GALE_Data *gd, int *seq_pairs, int *conf_pairs, int num_pairs)`
-This function sets the array `int *seq_pairs` with indexes of the sequences (indexes in `*seqarray` array, see `galeprot_set_seqarray ` description for details) that needs to bound together in pairs, and the array `int *conf_pairs` of corresponding lattice protein conformations. Number of pairs `num_pairs` must be explicitly provided as the last argument of this function, but it is user's responsibility to ensure that ``
+This function sets the array `int *seq_pairs` with indexes of the sequences (indexes in `*seqarray` array, see `galeprot_set_seqarray ` description for details) that needs to bound together in pairs, and the array `int *conf_pairs` of corresponding lattice protein conformations. Number of pairs `num_pairs` must be explicitly provided as the last argument of this function, but it is user's responsibility to ensure that there are exactly `num_pairs` pairs of indexes both in `*seq_pairs` and in  `*conf_pairs`. It is also user's responsibility to ensure that neither of indexes in `*seq_pairs` exceed `num_seq`, and that neither of indexes in `*conf_pairs` exceed `num_conf`.
 
 
 
