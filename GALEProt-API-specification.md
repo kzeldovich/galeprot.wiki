@@ -1,7 +1,7 @@
 GALEProt API defines a C structure `GALE_Data` that contains all required parameters and pointers GALEprot needs. All of the API functions require a pointer to `GALE_Data` strcut as a first argument, except for `galeprot_init` and `galeprot_close`, which require pointer to pointer to `GALE_Data` strcut for allocation/deallocation purposes.
 
-##### `void galeprot_init(GALE_Data **gd)`
-This function intitalizes the GALEProt library and must be called only once, before any other GALEProt calls. This function allocates an instance of `gd` structure and checks if there is a compatible nvidia GPU available.
+##### 1 `void galeprot_init(GALE_Data **gd)`
+This function intitalizes the GALEProt library and must be called only once, before any other GALEProt calls. This function allocates an instance of `gd` structure and checks if there is a compatible nvidia GPU available.[jgjhghjg](.#1)
 
 ##### `void galeprot_load_forcefield(GALE_Data *gd, const char *fname)`
 This function loads a matrix of pairwise interaction energies between the 20 amino acid types ([MJ96 matrix](http://www.sciencedirect.com/science/article/pii/S002228369690114X) for example). The second argument of the function is the file name to load the force field from. The following 3 column file format is expected:
