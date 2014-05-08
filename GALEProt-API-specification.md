@@ -1,4 +1,4 @@
-##### General overview
+##### API overview
 GALEProt API defines a C structure `GALE_Data` that contains all required parameters and pointers GALEprot needs. All of the API functions require a pointer to `GALE_Data` strcut as a first argument, except for `galeprot_init` and `galeprot_close`, which require pointer to pointer to `GALE_Data` strcut for allocation/deallocation purposes. All of the API functionality managed by the following list of API functions:
 
 - [**galeprot_init(GALE_Data **gd)**](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_initgale_data-gd)
@@ -129,5 +129,5 @@ This function sets the energy level of a native state output array `*ebind_array
 
 ##### `void gale_set_sbind(GALE_Data *gd, float *sbind_array)`
 This function sets the whole spectrum per sequence output array `*sbind_array` to copy the results of computations into. The `*sfold_array` array must be user allocated on the host prior to the call of this function. The size of the array is expected to be `num_seq` by `num_conf`, as there are `num_conf` energy levels for each sequence, and there are `num_seq` sequences in total (it is user's responsibility to ensure the match of the array size). Call of this function overwrites the `GALE_RETURN_SPECTRUM_BIND` flag for the output type (see `galeprot_set_output_bind` description), so that the computation result will be copied to `*sbind_array` even if user did not set corresponding flag in the `galeprot_set_output_bind` call.
-[back](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#general-overview)
+[back](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#api-overview)
 
