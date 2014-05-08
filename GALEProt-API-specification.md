@@ -129,9 +129,7 @@ This function sets the index of a native state output array `*ifold_array` to co
 ##### `void gale_set_ebind(GALE_Data *gd, float *ebind_array)`
 This function sets the energy level of a native state output array `*ebind_array` to copy the results of computations into. The `*ebind_array` array must be user allocated on the host prior to the call of this function. The size of the array is expected to be `num_seq`, as number of native states corresponds to the number of provided sequences (it is user's responsibility to ensure the match of the array size). Call of this function overwrites the `GALE_RETURN_EMIN_BIND` flag for the output type (see `galeprot_set_output_bind` description), so that the computation result will be copied to `*ebind_array` even if user did not set corresponding flag in the `galeprot_set_output_bind` call.
 
-##### ```C
-void gale_set_sbind(GALE_Data *gd, float *sbind_array)
-```
+##### `void gale_set_sbind(GALE_Data *gd, float *sbind_array)`
 This function sets the whole spectrum per sequence output array `*sbind_array` to copy the results of computations into. The `*sfold_array` array must be user allocated on the host prior to the call of this function. The size of the array is expected to be `num_seq` by `num_conf`, as there are `num_conf` energy levels for each sequence, and there are `num_seq` sequences in total (it is user's responsibility to ensure the match of the array size). Call of this function overwrites the `GALE_RETURN_SPECTRUM_BIND` flag for the output type (see `galeprot_set_output_bind` description), so that the computation result will be copied to `*sbind_array` even if user did not set corresponding flag in the `galeprot_set_output_bind` call.
 
 
