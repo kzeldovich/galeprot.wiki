@@ -23,9 +23,6 @@ GALEProt API defines a C structure `GALE_Data` that contains all required parame
 - [**gale_set_sbind(GALE_Data *gd, float *sbind_array)**](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-gale_set_sbindgale_data-gd-float-sbind_array)
 
 
-***
-
-
 
 ##### `void galeprot_init(GALE_Data **gd)`
 This function intitalizes the GALEProt library and must be called only once, before any other GALEProt calls. This function allocates an instance of `gd` structure and checks if there is a compatible nvidia GPU available.
