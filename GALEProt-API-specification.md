@@ -1,4 +1,3 @@
-***
 GALEProt API defines a C structure `GALE_Data` that contains all required parameters and pointers GALEprot needs. All of the API functions require a pointer to `GALE_Data` strcut as a first argument, except for `galeprot_init` and `galeprot_close`, which require pointer to pointer to `GALE_Data` strcut for allocation/deallocation purposes.
 
 
@@ -50,7 +49,9 @@ GALEProt API defines a C structure `GALE_Data` that contains all required parame
 
 
 
-
+***
+***
+***
 
 
 
