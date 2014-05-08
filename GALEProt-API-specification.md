@@ -27,10 +27,7 @@ GALEProt API defines a C structure `GALE_Data` that contains all required parame
 
 
 
-##### 1
-```C
-void galeprot_init(GALE_Data **gd)
-```
+##### `void galeprot_init(GALE_Data **gd)`
 This function intitalizes the GALEProt library and must be called only once, before any other GALEProt calls. This function allocates an instance of `gd` structure and checks if there is a compatible nvidia GPU available.
 
 ##### `void galeprot_load_forcefield(GALE_Data *gd, const char *fname)`
