@@ -72,7 +72,7 @@ int *a = (int *)malloc(10*sizeof(int));
 ##### `void galeprot_init(GALE_Data **gd)`
 This function intitalizes the GALEProt library and must be called only once, before any other GALEProt calls. This function allocates an instance of `gd` structure and checks if there is a compatible nvidia GPU available.
 
-##### `void galeprot_load_forcefield(GALE_Data *gd, const char *fname)`
+##### void galeprot_load_forcefield(GALE_Data *gd, const char *fname)
 This function loads a matrix of pairwise interaction energies between the 20 amino acid types ([MJ96 matrix](http://www.sciencedirect.com/science/article/pii/S002228369690114X) for example). The second argument of the function is the file name to load the force field from. The following 3 column file format is expected:
  
      C L -2.33
