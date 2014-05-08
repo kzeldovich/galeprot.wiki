@@ -76,11 +76,7 @@ This function sets the array `int *seq_pairs` with indexes of the sequences (ind
 
 
 ##### `void gale_set_pfold(GALE_Data *gd, float *pfold_array)`
-This function sets the probability of a native state output array `*pfold_array` for the computation results. The `*pfold_array` array must be user allocated on the host prior to the call of this function. The size of the array is expected to be `num_seq`, as number of native state probabilities correspond to the number of provided sequences (it is user's responsibility to ensure the match of the array size). Call of this function also sets the 
-
-
-void galeprot_set_output_fold
-
+This function sets the probability of a native state output array `*pfold_array` to copy the results of computations into. The `*pfold_array` array must be user allocated on the host prior to the call of this function. The size of the array is expected to be `num_seq`, as number of native state probabilities correspond to the number of provided sequences (it is user's responsibility to ensure the match of the array size). Call of this function overwrites the `GALE_RETURN_PNAT_FOLD` flag for the output type (see `galeprot_set_output_fold` description), so that the computation result will be copied to `*pfold_array` even if user did not set corresponding flag in the `galeprot_set_output_fold` call.
 
 
 
