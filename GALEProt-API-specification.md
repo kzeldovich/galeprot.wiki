@@ -10,7 +10,7 @@ This function loads a matrix of pairwise interaction energies between the 20 ami
      I R -1.50
      ...
   
-The first two columns are space separated amino acid types, and the third column is the energy of a given pair. The force field must be symmetric, so that e.g. `C L` and `L C` pairs have the same interaction energy. There must be between 190 and 400 lines in the file, covering all possible amino acid pairs. The function also allocates the memory for the force field on both host and device, and copies the force field to device memory. The function does not check is the provided force field makes sense, so it is user's responsibility to ensure it is the case. **KZ** why 190 as lower limit? zero diagonald? does it fill the matrix by zeros before loading?
+The first two columns are space separated amino acid types, and the third column is the energy of a given pair. The force field must be symmetric, so that e.g. `C L` and `L C` pairs have the same interaction energy. There must be between 190 and 400 lines in the file, covering all possible amino acid pairs. The function also allocates the memory for the force field on both host and device, and copies the force field to device memory. The function does not check is the provided force field makes sense, so it is user's responsibility to ensure it is the case. **KZ why 190 as lower limit? zero diagonald? does it fill the matrix by zeros before loading?**
 
 ##### `void galeprot_load_contactmap(GALE_Data *gd, const char *fname, int num_conf)`
 This function loads [contact maps](http://en.wikipedia.org/wiki/Protein_contact_map) for `num_conf` [lattice protein](http://en.wikipedia.org/wiki/Lattice_protein) conformations from the file `fname`. 3 column format of the file is expected:
@@ -55,6 +55,39 @@ This function sets the types of the output values of `galeprot_compute_fold` fun
     GALE_RETURN_EMIN_FOLD
     GALE_RETURN_SPECTRUM_FOLD
 
-1st one states for the probability of a [native state](http://en.wikipedia.org/wiki/Native_state) for each protein sequence, 2nd is for index of the protein structure of the native state of each sequence (between 0 and `num_conf`, 3rd is for the [free energy](http://en.wikipedia.org/wiki/Thermodynamic_free_energy) of the proteins, 4th is for the contact energy of sequences in their native states (minimum energy) given in the same units as the force field, 5th is for the complete energy spectrum of each protein sequence. This is a convenience function and it does not allocate any of the arrays, therefore all of the requested output arrays must be allocated explicitly by the user and set with the `galeprot_set_(x)fold` functions, where `x` states for different output types.  **KZ** does gale_set_(x)fold set this flag? Is this function optional for a minimum folding example?
+1st one states for the probability of a [native state](http://en.wikipedia.org/wiki/Native_state) for each protein sequence, 2nd is for index of the protein structure of the native state of each sequence (between 0 and `num_conf`, 3rd is for the [free energy](http://en.wikipedia.org/wiki/Thermodynamic_free_energy) of the proteins, 4th is for the contact energy of sequences in their native states (minimum energy) given in the same units as the force field, 5th is for the complete energy spectrum of each protein sequence. This is a convenience function and it does not allocate any of the arrays, therefore all of the requested output arrays must be allocated explicitly by the user and set with the `galeprot_set_(x)fold` functions, where `x` states for different output types.  **KZ does gale_set_(x)fold set this flag? Is this function optional for a minimum folding example?** See `galeprot_set_(x)fold` description for further details.
+
+##### `void galeprot_set_seqarray(GALE_Data *gd, unsigned char *seqarray, int seqlen, int num_seq)`
+This function sets the array with sequences that will be processed on the device. The array with `num_seq` sequences of `seqlen` length each must be allocated by the user before calling this function. The `unsigned char *seqarray` is expected to be in an indexed form, i.e., instead of 20-letter amino acid code there must be numbers from `0..19` corresponding to the list of amino acids in a following order: `CMFILVWYAGTSNQDEHRKP`, so that sequence `CILKPWM...` represented as `{0,3,4,18,19,6,2,...}`. Gaps are allowed, and must be coded with the index `20`. "Interaction energy" with the gap is hardcoded as `0.0f` in the force field matrix. It is user's responsibility to deallocate host array referred here as `*seqarray`.
+
+
+##### `void gale_set_bind_pairs(GALE_Data *gd, int *seq_pairs, int *conf_pairs, int num_pairs)`
+This function sets the array `int *seq_pairs` with indexes of the sequences (indexes in `*seqarray` array, see `galeprot_set_seqarray ` description for details) that needs to bound together in pairs, and the array `int *conf_pairs` of corresponding lattice protein conformations. Number of pairs `num_pairs` must be explicitly provided as the last argument of this function, but it is user's responsibility to ensure that ``
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
