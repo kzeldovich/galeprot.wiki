@@ -129,5 +129,57 @@ This function sets the energy level of a native state output array `*ebind_array
 
 ##### `void gale_set_sbind(GALE_Data *gd, float *sbind_array)`
 This function sets the whole spectrum per sequence output array `*sbind_array` to copy the results of computations into. The `*sfold_array` array must be user allocated on the host prior to the call of this function. The size of the array is expected to be `num_seq` by `num_conf`, as there are `num_conf` energy levels for each sequence, and there are `num_seq` sequences in total (it is user's responsibility to ensure the match of the array size). Call of this function overwrites the `GALE_RETURN_SPECTRUM_BIND` flag for the output type (see `galeprot_set_output_bind` description), so that the computation result will be copied to `*sbind_array` even if user did not set corresponding flag in the `galeprot_set_output_bind` call.
-[back](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#api-overview)
+
+##### `void gale_fold_prepare(GALE_Data *gd)`
+This function allocates (and reallocates if needed) all internal device arrays. This function must be called prior any computations on the device. This function also must be recalled prior computations each time user updates the processing work size with [`gale_set_fold_worksize`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_set_fold_worksizegale_data-gd-int-fold_worksize) API call. *SV FUNCTIONALITY SUGGESTION: pass second parameter to `gale_fold_prepare` for deallocation-only of the device arrays. It is importnat for scenarios when one performs binding after fold, i.e., one needs to free temporarily allocated device resources for folding/binding after vice versa...* This function also checks debice memory usage with [`cudaMemGetInfo`]()
+, along with checking the device memory usage. 
+
+
+##### `void gale_bind_prepare(GALE_Data *gd)`
+This function sets the whole spectrum per sequence output array `*sbind_array` to copy the results of computations into. The `*sfold_array` array must be user allocated on the host prior to the call of this function. The size of the array is expected to be `num_seq` by `num_conf`, as there are `num_conf` energy levels for each sequence, and there are `num_seq` sequences in total (it is user's responsibility to ensure the match of the array size). Call of this function overwrites the `GALE_RETURN_SPECTRUM_BIND` flag for the output type (see `galeprot_set_output_bind` description), so that the computation result will be copied to `*sbind_array` even if user did not set corresponding flag in the `galeprot_set_output_bind` call.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
