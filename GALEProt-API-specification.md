@@ -2,48 +2,47 @@
 GALEProt API defines a C structure `GALE_Data` that contains all required parameters and pointers GALEprot needs. All of the API functions require a pointer to `GALE_Data` strcut as a first argument, except for `galeprot_init` and `galeprot_close`, which require pointer to pointer to `GALE_Data` strcut for allocation/deallocation purposes.
 
 
-* [**void galeprot_init(GALE_Data **gd)**](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_initgale_data-gd)
-* [**void galeprot_load_forcefield(GALE_Data *gd, const char *fname)**](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_load_forcefieldgale_data-gd-const-char-fname)
+[`galeprot_init(GALE_Data **gd)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_initgale_data-gd)
 
-[`void galeprot_load_contactmap(GALE_Data *gd, const char *fname, int num_conf)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_load_contactmapgale_data-gd-const-char-fname-int-num_conf)
+[`galeprot_load_forcefield(GALE_Data *gd, const char *fname)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_load_forcefieldgale_data-gd-const-char-fname)
 
-[`void galeprot_load_bind_faces(GALE_Data *gd, const char *fname, int num_conf, int edge_len)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_load_bind_facesgale_data-gd-const-char-fname-int-num_conf-int-edge_len)
+[`galeprot_load_contactmap(GALE_Data *gd, const char *fname, int num_conf)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_load_contactmapgale_data-gd-const-char-fname-int-num_conf)
 
+[`galeprot_load_bind_faces(GALE_Data *gd, const char *fname, int num_conf, int edge_len)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_load_bind_facesgale_data-gd-const-char-fname-int-num_conf-int-edge_len)
 
+[`galeprot_set_fold_worksize(GALE_Data *gd, int fold_worksize)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_set_fold_worksizegale_data-gd-int-fold_worksize)
 
-[`void galeprot_set_fold_worksize(GALE_Data *gd, int fold_worksize)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_set_fold_worksizegale_data-gd-int-fold_worksize)
+[`galeprot_set_bind_worksize(GALE_Data *gd, int bind_worksize)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_set_bind_worksizegale_data-gd-int-bind_worksize)
 
-[`void galeprot_set_bind_worksize(GALE_Data *gd, int bind_worksize)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_set_bind_worksizegale_data-gd-int-bind_worksize)
+[`galeprot_set_report_level(GALE_Data *gd, int report_level)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_set_report_levelgale_data-gd-int-report_level)
 
-[`void galeprot_set_report_level(GALE_Data *gd, int report_level)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_set_report_levelgale_data-gd-int-report_level)
+[`galeprot_set_output_fold(GALE_Data *gd, int output_list)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_set_output_foldgale_data-gd-int-output_list)
 
-[`void galeprot_set_output_fold(GALE_Data *gd, int output_list)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_set_output_foldgale_data-gd-int-output_list)
+[`galeprot_set_output_bind(GALE_Data *gd, int output_list)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_set_output_bindgale_data-gd-int-output_list)
 
-[`void galeprot_set_output_bind(GALE_Data *gd, int output_list)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_set_output_bindgale_data-gd-int-output_list)
+[`galeprot_set_seqarray(GALE_Data *gd, unsigned char *seqarray, int seqlen, int num_seq)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_set_seqarraygale_data-gd-unsigned-char-seqarray-int-seqlen-int-num_seq)
 
-[`void galeprot_set_seqarray(GALE_Data *gd, unsigned char *seqarray, int seqlen, int num_seq)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_set_seqarraygale_data-gd-unsigned-char-seqarray-int-seqlen-int-num_seq)
+[`gale_set_bind_pairs(GALE_Data *gd, int *seq_pairs, int *conf_pairs, int num_pairs)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-gale_set_bind_pairsgale_data-gd-int-seq_pairs-int-conf_pairs-int-num_pairs)
 
-[`void gale_set_bind_pairs(GALE_Data *gd, int *seq_pairs, int *conf_pairs, int num_pairs)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-gale_set_bind_pairsgale_data-gd-int-seq_pairs-int-conf_pairs-int-num_pairs)
+[`gale_set_pfold(GALE_Data *gd, float *pfold_array)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-gale_set_pfoldgale_data-gd-float-pfold_array)
 
-[`void gale_set_pfold(GALE_Data *gd, float *pfold_array)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-gale_set_pfoldgale_data-gd-float-pfold_array)
+[`gale_set_gfold(GALE_Data *gd, float *gfold_array)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-gale_set_gfoldgale_data-gd-float-gfold_array)
 
-[`void gale_set_gfold(GALE_Data *gd, float *gfold_array)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-gale_set_gfoldgale_data-gd-float-gfold_array)
+[`gale_set_ifold(GALE_Data *gd, int *ifold_array)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-gale_set_ifoldgale_data-gd-int-ifold_array)
 
-[`void gale_set_ifold(GALE_Data *gd, int *ifold_array)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-gale_set_ifoldgale_data-gd-int-ifold_array)
+[`gale_set_efold(GALE_Data *gd, float *efold_array)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-gale_set_efoldgale_data-gd-float-efold_array)
 
-[`void gale_set_efold(GALE_Data *gd, float *efold_array)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-gale_set_efoldgale_data-gd-float-efold_array)
+[`gale_set_sfold(GALE_Data *gd, float *sfold_array)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-gale_set_sfoldgale_data-gd-float-sfold_array)
 
-[`void gale_set_sfold(GALE_Data *gd, float *sfold_array)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-gale_set_sfoldgale_data-gd-float-sfold_array)
+[`gale_set_pbind(GALE_Data *gd, float *pbind_array)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-gale_set_pbindgale_data-gd-float-pbind_array)
 
-[`void gale_set_pbind(GALE_Data *gd, float *pbind_array)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-gale_set_pbindgale_data-gd-float-pbind_array)
+[`gale_set_gbind(GALE_Data *gd, float *gbind_array)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-gale_set_gbindgale_data-gd-float-gbind_array)
 
-[`void gale_set_gbind(GALE_Data *gd, float *gbind_array)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-gale_set_gbindgale_data-gd-float-gbind_array)
+[`gale_set_ibind(GALE_Data *gd, int *ibind_array)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-gale_set_ibindgale_data-gd-int-ibind_array)
 
-[`void gale_set_ibind(GALE_Data *gd, int *ibind_array)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-gale_set_ibindgale_data-gd-int-ibind_array)
+[`gale_set_ebind(GALE_Data *gd, float *ebind_array)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-gale_set_ebindgale_data-gd-float-ebind_array)
 
-[`void gale_set_ebind(GALE_Data *gd, float *ebind_array)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-gale_set_ebindgale_data-gd-float-ebind_array)
-
-[`void gale_set_sbind(GALE_Data *gd, float *sbind_array)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-gale_set_sbindgale_data-gd-float-sbind_array)
+[`gale_set_sbind(GALE_Data *gd, float *sbind_array)`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-gale_set_sbindgale_data-gd-float-sbind_array)
 
 
 
@@ -163,7 +162,6 @@ This function sets the energy level of a native state output array `*ebind_array
 
 ##### `void gale_set_sbind(GALE_Data *gd, float *sbind_array)`
 This function sets the whole spectrum per sequence output array `*sbind_array` to copy the results of computations into. The `*sfold_array` array must be user allocated on the host prior to the call of this function. The size of the array is expected to be `num_seq` by `num_conf`, as there are `num_conf` energy levels for each sequence, and there are `num_seq` sequences in total (it is user's responsibility to ensure the match of the array size). Call of this function overwrites the `GALE_RETURN_SPECTRUM_BIND` flag for the output type (see `galeprot_set_output_bind` description), so that the computation result will be copied to `*sbind_array` even if user did not set corresponding flag in the `galeprot_set_output_bind` call.
-
 
 
 
