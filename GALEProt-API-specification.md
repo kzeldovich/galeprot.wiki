@@ -10,7 +10,8 @@ puts markdown.to_html
 
 ```C
 float a = 0.0f;
-int *a = (int *)malloc(10*sizeof(int));```
+int *a = (int *)malloc(10*sizeof(int));
+```
 
 
 * [**void galeprot_init(GALE_Data **gd)**](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_initgale_data-gd)
@@ -128,11 +129,13 @@ This function sets the types of the output values of `galeprot_compute_fold` fun
 ##### `void galeprot_set_output_bind(GALE_Data *gd, int output_list)`
 This function sets the types of the output values of `galeprot_compute_bind` function. Available options are:
 
-    GALE_RETURN_PNAT_BIND
-    GALE_RETURN_INDEX_BIND
-    GALE_RETURN_DG_BIND
-    GALE_RETURN_EMIN_BIND
-    GALE_RETURN_SPECTRUM_BIND
+```C
+GALE_RETURN_PNAT_BIND
+GALE_RETURN_INDEX_BIND
+GALE_RETURN_DG_BIND
+GALE_RETURN_EMIN_BIND
+GALE_RETURN_SPECTRUM_BIND
+```
 
 1st one states for the probability of the bound native state for each pairs of protein sequences, 2nd is for index of the binding configuration of the native state of each pair of sequences (between `0` and `143`), 3rd is for the binding free energy of the protein pairs, 4th is the lowest bound energy for protein pairs given in the same units as the force field, 5th is for the complete binding energy spectrum (144 entries, states for 6 faces in combination with 6 faces in 4 orientations) of each protein pair. This is a convenience function and it does not allocate any of the arrays, therefore all of the requested output arrays must be allocated explicitly by the user and set with the `galeprot_set_(x)bind` functions, where `x` states for different output types.  **KZ does gale_set_(x)bind set this flag? Is this function optional for a minimum binding example?** See `galeprot_set_(x)bind` description for further details.
 
