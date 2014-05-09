@@ -157,31 +157,3 @@ This function performs protein binding computations. This function performs bind
 ##### `void galeprot_close(GALE_Data **gd)`
 This function frees all the internal memory allocations done by the GALEProt API (both host and device), and it must be called in the end of the programm using the API. [Back to API overview](#api-overview)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
