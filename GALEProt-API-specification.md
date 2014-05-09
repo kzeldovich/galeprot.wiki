@@ -42,7 +42,9 @@ C L -2.33
 I R -1.50
 ...
 ```
-The first two columns are space separated amino acid types, and the third column is the energy of a given pair. The force field must be symmetric, so that e.g. `C L` and `L C` pairs have the same interaction energy. There must be between 210 and 400 lines in the file, covering all possible amino acid pairs. The function also allocates the memory for the force field on both host and device, and copies the force field to device memory. The function does not check is the provided force field makes sense, so it is user's responsibility to ensure it is the case. [Back to API overview](#api-overview)
+The first two columns are space separated amino acid types, and the third column is the energy of a given pair. The force field must be symmetric, so that e.g. `C L` and `L C` pairs have the same interaction energy. There must be between 210 and 400 lines in the file, covering all possible amino acid pairs. The function also allocates the memory for the force field on both host and device, and copies the force field to device memory. The function does not check is the provided force field makes sense, so it is user's responsibility to ensure it is the case. 
+
+[Back to API overview](#api-overview)
 
 ##### `void galeprot_load_contactmap(GALE_Data *gd, const char *fname, int num_conf)`
 This function loads [contact maps](http://en.wikipedia.org/wiki/Protein_contact_map) for `num_conf` [lattice protein](http://en.wikipedia.org/wiki/Lattice_protein) conformations from the file `fname`. 3 column format of the file is expected:
@@ -51,7 +53,9 @@ This function loads [contact maps](http://en.wikipedia.org/wiki/Protein_contact_
 0 3 18
 ...
 ```
-The first entry is the conformation index, followed by two indexes of contacting residues in the protein sequence (zero based numbering is assumed for residues in sequences). All contacts for a given protein structure must be sequential in the file. Conformations must also be listed sequentially in the file, with zero based continuous numbering. If there are more than `num_conf` structures in the file, the function will only load the first `num_conf` structures, with indexes from 0 to  `num_conf`-1. The function analyses loaded conformational space and translates contact maps into a compressed format that is used for lattice protein folding on the GPU. The function does all necessary host and device memory allocations and copying. [Back to API overview](#api-overview)
+The first entry is the conformation index, followed by two indexes of contacting residues in the protein sequence (zero based numbering is assumed for residues in sequences). All contacts for a given protein structure must be sequential in the file. Conformations must also be listed sequentially in the file, with zero based continuous numbering. If there are more than `num_conf` structures in the file, the function will only load the first `num_conf` structures, with indexes from 0 to  `num_conf`-1. The function analyses loaded conformational space and translates contact maps into a compressed format that is used for lattice protein folding on the GPU. The function does all necessary host and device memory allocations and copying. 
+
+[Back to API overview](#api-overview)
 
 ##### `void galeprot_load_bind_faces(GALE_Data *gd, const char *fname, int num_conf, int edge_len)`
 This function loads surface residue indexes for a given set of protein structures, grouped by location on a face of a cube representing given lattice protein structure. Name of the file with surface residues expected as the 2nd argument `fname`. This function reads surface residues for `num_conf` conformations. Function expects following file format:
