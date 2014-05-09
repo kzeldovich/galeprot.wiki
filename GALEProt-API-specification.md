@@ -26,7 +26,15 @@ GALEProt API defines a C structure `GALE_Data` that contains all required parame
 - [**galeprot_bind_prepare(GALE_Data *gd)**](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_bind_preparegale_data-gd)
 - [**galeprot_fold_unprepare(GALE_Data *gd)**](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_fold_unpreparegale_data-gd)
 - [**galeprot_bind_unprepare(GALE_Data *gd)**](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_fold_unpreparegale_data-gd)
+- [**galeprot_fold_compute(GALE_Data *gd, float fold_temp)**](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_fold_computegale_data-gd-float-fold_temp)
+- [**galeprot_bind_compute(GALE_Data *gd, float bind_temp)**](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_bind_computegale_data-gd-float-bind_temp)
+- [**galeprot_close(GALE_Data **gd)**](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_closegale_data-gd)
 
+
+
+https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_fold_computegale_data-gd-float-fold_temp
+
+https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_bind_computegale_data-gd-float-bind_temp
 
 
 ##### `void galeprot_init(GALE_Data **gd)`
@@ -158,8 +166,8 @@ This function performs protein folding computations. This function performs fold
 This function performs protein binding computations. This function performs binding at temperature `bind_temp` for `num_pairs` of protein sequence pairs referred by the pointer `*seq_pairs` to the user allocated host array of sequence indexes (pointer to the array of correpoding conformations is provided via `*conf_pairs`) and set with the API function [`galeprot_set_bind_pairs`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_set_bind_pairsgale_data-gd-int-seq_pairs-int-conf_pairs-int-num_pairs). Binding computations are performed on device in chunks of `bind_worksize` size, set by the API function [`galeprot_set_bind_worksize`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_set_bind_worksizegale_data-gd-int-bind_worksize). Results of the binding computations are copied to the host arrays referred by pointers provided by user with the API functions [`galeprot_set_Xbind, X=p,s,g,i,e`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_set_pbindgale_data-gd-float-pbind_array). Description of [`galeprot_set_output_bind`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_set_output_bindgale_data-gd-int-output_list) provides detailed information on the result output options, while usage of this function itself is not neccessary: all output options specified with `galeprot_set_output_bind` must be linked with actual user allocated arrays with the corresponding `galeprot_set_Xbind` function, but it is not required to call `galeprot_set_output_bind` if desired output array pointers are alredy provided by `galeprot_set_Xbind`.
 
 
-
-
+##### `void galeprot_close(GALE_Data **gd)`
+This function frees all the internal memory allocations done by the GALEProt API (both host and device), and it must be called in the end of the programm using the API.
 
 
 
