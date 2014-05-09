@@ -151,7 +151,7 @@ This function deallocates all internal device arrays required for protein bindin
 
 
 ##### `void galeprot_fold_compute(GALE_Data *gd, float fold_temp)`
-This function performs protein folding computations. This function is folding `num_seq` protein sequences referred by the pointer to user's allocated host array `*seqarray` and set with the API function (`galeprot_set_seqarray`)[https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_set_seqarraygale_data-gd-unsigned-char-seqarray-int-seqlen-int-num_seq]. Folding computations are performed in chunks of `fold_worksize` size, set by the API function (`galeprot_set_fold_worksize`)[https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_set_fold_worksizegale_data-gd-int-fold_worksize]
+This function performs protein folding computations. This function is folding `num_seq` protein sequences referred by the pointer to user's allocated host array `*seqarray` and set with the API function [`galeprot_set_seqarray`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_set_seqarraygale_data-gd-unsigned-char-seqarray-int-seqlen-int-num_seq). Folding computations are performed in chunks of `fold_worksize` size, set by the API function [`galeprot_set_fold_worksize`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_set_fold_worksizegale_data-gd-int-fold_worksize)
 
 
 
