@@ -24,10 +24,10 @@ GALEProt API defines a C structure `GALE_Data` that contains all required parame
 - [**galeprot_set_sbind(GALE_Data *gd, float *sbind_array)**](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_set_sbindgale_data-gd-float-sbind_array)
 - [**galeprot_fold_prepare(GALE_Data *gd)**](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_fold_preparegale_data-gd)
 - [**galeprot_bind_prepare(GALE_Data *gd)**](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_bind_preparegale_data-gd)
+- [**galeprot_fold_unprepare(GALE_Data *gd)**](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_fold_unpreparegale_data-gd)
+- [**galeprot_bind_unprepare(GALE_Data *gd)**](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_fold_unpreparegale_data-gd)
 
 
-
-void galeprot_bind_prepare(GALE_Data *gd)
 
 ##### `void galeprot_init(GALE_Data **gd)`
 This function intitalizes the GALEProt library and must be called only once, before any other GALEProt calls. This function allocates an instance of `gd` structure and checks if there is a compatible nvidia GPU available.
@@ -142,10 +142,12 @@ This function allocates (and reallocates if needed) all internal device arrays r
 This function allocates (and reallocates if needed) all internal device arrays required for protein binding. This function must be called prior any binding computations on the device. This function also must be recalled prior binding computations each time user updates the processing work size with [`galeprot_set_bind_worksize`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_set_fold_worksizegale_data-gd-int-bind_worksize) API call. *SV FUNCTIONALITY SUGGESTION: pass second parameter to `galeprot_bind_prepare` for deallocation-only of the device arrays. It is importnat for scenarios when one performs binding after fold, i.e., one needs to free temporarily allocated device resources for folding/binding after vice versa...* **KZ good idea, please create a separate function galeprot_bind_unprepare(*gd) to free the device arrays** This function also checks device memory usage with [`cudaMemGetInfo`](http://docs.nvidia.com/cuda/cuda-driver-api/group__CUDA__MEM.html#group__CUDA__MEM_1g808f555540d0143a331cc42aa98835c0), it will alert user than if memory usage exceeds 80% and output memory usage infomation if report output level is set as `GALE_REPORTS_VERBOSE` (see [galeprot_set_report_level](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_set_report_levelgale_data-gd-int-report_level) for details).
 
 
+##### `void galeprot_fold_unprepare(GALE_Data *gd)`
+This function deallocates all internal device arrays required for protein folding. Internal arrays for folding computations may consume significant amount of the device memory, thereby it is important to free such a memory before switching to binding computations. It is user's responsibility to call this function before switching to binding type of computations.
 
 
-
-
+##### `void galeprot_bind_unprepare(GALE_Data *gd)`
+This function deallocates all internal device arrays required for protein binding. Internal arrays for binding computations may consume significant amount of the device memory, thereby it is important to free such a memory before switching to folding computations. It is user's responsibility to call this function before switching to folding type of computations.
 
 
 
