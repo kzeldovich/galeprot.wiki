@@ -151,13 +151,7 @@ This function deallocates all internal device arrays required for protein bindin
 
 
 ##### `void galeprot_fold_compute(GALE_Data *gd, float fold_temp)`
-This function performs protein folding computations. This function is folding `num_seq` protein sequences referred by the pointer to user's allocated host array `*seqarray` and set with the API function [`galeprot_set_seqarray`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_set_seqarraygale_data-gd-unsigned-char-seqarray-int-seqlen-int-num_seq). Folding computations are performed on device in chunks of `fold_worksize` size, set by the API function [`galeprot_set_fold_worksize`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_set_fold_worksizegale_data-gd-int-fold_worksize). Results of the folding computations are copied to the host arrays pointers to which must be provided by user with the API functions `galeprot_set_pfold galeprot_set_gfold galeprot_set_ifold galeprot_set_efold galeprot_set_sfold`
-
-
- In order to retrieve folding computation results from device, 
-
-[](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_set_output_foldgale_data-gd-int-output_list)
-
+This function performs protein folding computations. This function is folding `num_seq` protein sequences referred by the pointer to user's allocated host array `*seqarray` and set with the API function [`galeprot_set_seqarray`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_set_seqarraygale_data-gd-unsigned-char-seqarray-int-seqlen-int-num_seq). Folding computations are performed on device in chunks of `fold_worksize` size, set by the API function [`galeprot_set_fold_worksize`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_set_fold_worksizegale_data-gd-int-fold_worksize). Results of the folding computations are copied to the host arrays referred by pointers provided by user with the API functions [`galeprot_set_pfold, galeprot_set_gfold, galeprot_set_ifold, galeprot_set_efold, galeprot_set_sfold`](https://github.com/kzeldovich/galeprot/wiki/GALEProt-API-specification#void-galeprot_set_output_foldgale_data-gd-int-output_list). Results output options described 
 
 
 
