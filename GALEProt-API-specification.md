@@ -1,5 +1,5 @@
 ##### API overview
-GALEProt API defines a C structure `GALE_Data` that contains all required parameters and pointers GALEprot needs. All of the API functions require a pointer to `GALE_Data` strcut as a first argument, except for `galeprot_init` and `galeprot_close`, which require pointer to pointer to `GALE_Data` strcut for allocation/deallocation purposes. All of the API functionality managed by the following list of API functions:
+GALEProt API defines a C structure `GALE_Data` that contains all required parameters and pointers GALEprot needs. All of the API functions require a pointer to `GALE_Data` strcut as a first argument, except for [`galeprot_init`](#void-galeprot_initgale_data-gd) and [`galeprot_close`](#void-galeprot_closegale_data-gd), which require pointer to pointer to `GALE_Data` strcut for allocation/deallocation purposes. All of the API functionality managed by the following list of API functions:
 
 - [**galeprot_init(GALE_Data **gd)**](#void-galeprot_initgale_data-gd)
 - [**galeprot_load_forcefield(GALE_Data *gd, const char *fname)**](#void-galeprot_load_forcefieldgale_data-gd-const-char-fname)
@@ -49,21 +49,21 @@ This function loads [contact maps](http://en.wikipedia.org/wiki/Protein_contact_
 ```C
 0 16 26
 0 3 18
-    ...
+...
 ```
-The first entry is the conformation index, followed by two indexes of contacting residues in the protein sequence (zero based numbering is assumed for residues in sequences). All contacts for a given protein structure must be sequential in the file. Conformations must also be listed sequentially in the file, with zero based continuous numbering. If there are more than `num_conf` structures in the file, the function will only load the first `num_conf` structures, with indexes from `0` to  `num_conf-1`. The function analyses loaded conformational space and translates contact maps into a compressed format that is used for lattice protein folding on the GPU. The function does all necessary host and device memory allocations and copying. [Back to API overview](#api-overview)
+The first entry is the conformation index, followed by two indexes of contacting residues in the protein sequence (zero based numbering is assumed for residues in sequences). All contacts for a given protein structure must be sequential in the file. Conformations must also be listed sequentially in the file, with zero based continuous numbering. If there are more than `num_conf` structures in the file, the function will only load the first `num_conf` structures, with indexes from 0 to  `num_conf`-1. The function analyses loaded conformational space and translates contact maps into a compressed format that is used for lattice protein folding on the GPU. The function does all necessary host and device memory allocations and copying. [Back to API overview](#api-overview)
 
 ##### `void galeprot_load_bind_faces(GALE_Data *gd, const char *fname, int num_conf, int edge_len)`
 This function loads surface residue indexes for a given set of protein structures, grouped by location on a face of a cube representing given lattice protein structure. Name of the file with surface residues expected as the 2nd argument `fname`. This function reads surface residues for `num_conf` conformations. Function expects following file format:
 ```C
 0 0 3 15 26 7 ... 11
 0 1 0 9 23 0 4 ... 10
-    ...
+...
 ```
-1st entry here is the lattice protein structure index ranging from 0 to `num_conf -1` (one to one correspondence with indexes in the contact maps is expected, but it is user who must ensure that this is the case), 2nd one is the index of the face of the cube (there are 6 faces and indexes range from 0 to 5), 3rd one is the index of the orientation of a given face (4 orientations and index ranging from 0 to 3), then `edge_len*edge_len` of residue indexes are expected on the same row, where `edge_len` is the number of residues residing on the cube's edge. `edge_len` is provided explicitly as the 4th function argument and it can be 3, 4 or 5, corresponding to the 3*3*3 , 4*4*4 and 5*5*5 cubic lattices. In total there are 24 rows expected per each protein structure as there are 6 faces by 4 orientations each. This function does all necessary host and device memory allocations and copying. [Back to API overview](#api-overview)
+1st entry here is the lattice protein structure index ranging from 0 to `num_conf`-1 (one to one correspondence with indexes in the contact maps is expected, but it is user who must ensure that this is the case), 2nd one is the index of the face of the cube (there are 6 faces and indexes range from 0 to 5), 3rd one is the index of the orientation of a given face (4 orientations and index ranging from 0 to 3), then `edge_len*edge_len` of residue indexes are expected on the same row, where `edge_len` is the number of residues residing on the cube's edge. `edge_len` is provided explicitly as the 4th function argument and it can be 3, 4 or 5, corresponding to the 3*3*3 , 4*4*4 and 5*5*5 cubic lattices. In total there are 24 rows expected per each protein structure as there are 6 faces by 4 orientations each. This function does all necessary host and device memory allocations and copying. [Back to API overview](#api-overview)
 
 ##### `void galeprot_set_fold_worksize(GALE_Data *gd, int fold_worksize)`
-This function sets the number of sequences being processed on the GPU at the same time. Due to limited RAM and other constraints, the number of protein sequences that can be simultaneously folded on GPU is limited, so input sequences are split into chunks of `fold_worksize` size. Chunks are then processed sequentially. A typical value of `fold_worksize` is 5,000 for recent hardware. Very small values of `work_size` will impact performance, while large values can lead to out-of-memory situations. It is user's responsibility to ensure that a given `fold_worksize` is compatible with the available hardware (see examples for recommendations). [Back to API overview](#api-overview)
+This function sets the number of sequences being processed on the GPU at the same time. Due to limited memory amount and other constraints, the number of protein sequences that can be simultaneously folded on GPU is limited, so input sequences are split into chunks of `fold_worksize` size. Chunks are then processed sequentially. A typical value of `fold_worksize` is 5,000 for recent hardware. Very small values of `work_size` will impact performance, while large values can lead to out-of-memory situations. It is user's responsibility to ensure that a given `fold_worksize` is compatible with the available hardware (see examples for recommendations). [Back to API overview](#api-overview)
 
 ##### `void galeprot_set_bind_worksize(GALE_Data *gd, int bind_worksize)`
 This function sets the size of the chunk of the sequence pairs being processed on the GPU at the same time. Due to memory and other limitations, the number of lattice protein sequences whose interactions will be calculated on the GPU at the same time is limited, so the total amount of sequence pairs is split into chunks of `bind_worksize` size to be processed sequentially. It is user's responsibility to ensure that a given `bind_worksize` is compatible with the available hardware (see examples for recommendations). [Back to API overview](#api-overview)
@@ -79,7 +79,7 @@ GALE_REPORTS_DEBUG
 with the `GALE_REPORTS_DEFAULT ` being the default level. This function can be called anytime during the course of the program as many time as needed, changing the report level of subsequent galeprot function calls. Note that even `GALE_REPORTS_QUIET` still reports some basic messages from some service functions. Currently, `GALE_REPORTS_DEBUG` is reserved, and does not differ from the `GALE_REPORTS_VERBOSE`. [Back to API overview](#api-overview)
 
 ##### `void galeprot_set_output_fold(GALE_Data *gd, int output_list)`
-This function sets the types of the output values of `galeprot_compute_fold` function. Available options are:
+This function sets the types of the output values of [`galeprot_compute_fold`](#void-galeprot_fold_computegale_data-gd-float-fold_temp) function. Available options are:
 ```C
 GALE_RETURN_PNAT_FOLD
 GALE_RETURN_INDEX_FOLD
@@ -90,7 +90,7 @@ GALE_RETURN_SPECTRUM_FOLD
 1st one states for the probability of a [native state](http://en.wikipedia.org/wiki/Native_state) for each protein sequence, 2nd is for index of the protein structure of the native state of each sequence (between 0 and `num_conf`, 3rd is for the [free energy](http://en.wikipedia.org/wiki/Thermodynamic_free_energy) of the proteins, 4th is for the contact energy of sequences in their native states (minimum energy) given in the same units as the force field, 5th is for the complete energy spectrum of each protein sequence. This is a convenience function and it does not allocate any of the arrays, therefore all of the requested output arrays must be allocated explicitly by the user and set with one or several corresponding [`galeprot_set_Xfold, X=s,p,g,i,e`](#void-galeprot_set_pfoldgale_data-gd-float-pfold_array) function calls. Note that `galeprot_set_Xfold, X=s,p,g,i,e` overwrites the output report flag value for folding. See [`galeprot_set_Xfold`](#void-galeprot_set_pfoldgale_data-gd-float-pfold_array) for further details. [Back to API overview](#api-overview)
 
 ##### `void galeprot_set_output_bind(GALE_Data *gd, int output_list)`
-This function sets the types of the output values of `galeprot_compute_bind` function. Available options are:
+This function sets the types of the output values of [`galeprot_compute_bind`](#void-galeprot_bind_computegale_data-gd-float-bind_temp) function. Available options are:
 ```C
 GALE_RETURN_PNAT_BIND
 GALE_RETURN_INDEX_BIND
@@ -104,7 +104,7 @@ GALE_RETURN_SPECTRUM_BIND
 This function sets the array with sequences that will be processed on the device. The array with `num_seq` sequences of `seqlen` length each must be allocated by the user before calling this function. The `unsigned char *seqarray` is expected to be in an indexed form, i.e., instead of 20-letter amino acid code there must be numbers from `0..19` corresponding to the list of amino acids in a following order: `CMFILVWYAGTSNQDEHRKP`, so that sequence `CILKPWM...` represented as `{0,3,4,18,19,6,2,...}`. Gaps are allowed, and must be coded with the index `20`. "Interaction energy" with the gap is hardcoded as `0.0f` in the force field matrix. It is user's responsibility to deallocate host array referred here as `*seqarray`. [Back to API overview](#api-overview)
 
 ##### `void galeprot_set_bind_pairs(GALE_Data *gd, int *seq_pairs, int *conf_pairs, int num_pairs)`
-This function sets the array `int *seq_pairs` with indexes of the sequences (indexes in `*seqarray` array, see `galeprot_set_seqarray ` description for details) that needs to bound together in pairs, and the array `int *conf_pairs` of corresponding lattice protein conformations. Number of pairs `num_pairs` must be explicitly provided as the last argument of this function, but it is user's responsibility to ensure that there are exactly `num_pairs` pairs of indexes both in `*seq_pairs` and in  `*conf_pairs`. It is also user's responsibility to ensure that neither of indexes in `*seq_pairs` exceed `num_seq`, and that neither of indexes in `*conf_pairs` exceed `num_conf`. [Back to API overview](#api-overview)
+This function sets the array `*seq_pairs` with indexes of the sequences (indexes in `*seqarray` array, see [`galeprot_set_seqarray`](#void-galeprot_set_seqarraygale_data-gd-unsigned-char-seqarray-int-seqlen-int-num_seq)) description for details) that needs to bound together in pairs, and the array `*conf_pairs` of corresponding lattice protein conformations. Number of pairs `num_pairs` must be explicitly provided as the last argument of this function, but it is user's responsibility to ensure that there are exactly `num_pairs` pairs of indexes both in `*seq_pairs` and in  `*conf_pairs`. It is also user's responsibility to ensure that neither of indexes in `*seq_pairs` exceed `num_seq`, and that neither of indexes in `*conf_pairs` exceed `num_conf`. [Back to API overview](#api-overview)
 
 ##### `void galeprot_set_pfold(GALE_Data *gd, float *pfold_array)`
 This function sets the probability of a native state output array `*pfold_array` to copy the results of computations into. The `*pfold_array` array must be user allocated on the host prior to the call of this function. The size of the array is expected to be `num_seq`, as number of native state probabilities correspond to the number of provided sequences (it is user's responsibility to ensure the match of the array size). Call of this function overwrites the `GALE_RETURN_PNAT_FOLD` flag for the output type (see `galeprot_set_output_fold` description), so that the computation result will be copied to `*pfold_array` even if user did not set corresponding flag in the `galeprot_set_output_fold` call. [Back to API overview](#api-overview)
@@ -156,8 +156,6 @@ This function performs protein binding computations. This function performs bind
 
 ##### `void galeprot_close(GALE_Data **gd)`
 This function frees all the internal memory allocations done by the GALEProt API (both host and device), and it must be called in the end of the programm using the API. [Back to API overview](#api-overview)
-
-#
 
 
 
