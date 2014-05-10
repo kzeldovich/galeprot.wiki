@@ -8,8 +8,8 @@ Now we have to make our GALEprot API comply with the specification!
 - [x] galeprot_set_fold_worksize - looks fine already
 - [x] galeprot_set_bind_worksize - already fine
 - [ ] galeprot_set_report_level - comply API
-- [ ] galeprot_set_output_fold - comply API
-- [ ] galeprot_set_output_bind - create in a first place!!!!!!!
+- [x] galeprot_set_output_fold - OK
+- [x] galeprot_set_output_bind - OK
 - [ ] galeprot_set_seqarray - check it anyway
 - [ ] galeprot_set_bind_pairs - check it anyway
 - [x] galeprot_set_pfold
