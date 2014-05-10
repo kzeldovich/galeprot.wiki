@@ -7,7 +7,7 @@ Now we have to make our GALEprot API comply with the specification!
 - [ ] galeprot_load_bind_faces - simplify, comply with API.  Our API isn't about reading files ...
 - [x] galeprot_set_fold_worksize - looks fine already
 - [x] galeprot_set_bind_worksize - already fine
-- [ ] galeprot_set_report_level - comply API
+- [x] galeprot_set_report_level - OK, just assignment is inside
 - [x] galeprot_set_output_fold - OK
 - [x] galeprot_set_output_bind - OK
 - [ ] galeprot_set_seqarray - check it anyway
