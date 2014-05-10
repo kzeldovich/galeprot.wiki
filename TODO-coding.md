@@ -18,10 +18,10 @@ Now we have to make our GALEprot API comply with the specification!
 - [x] galeprot_set_efold - OK!!
 - [x] galeprot_set_sfold - OK!!
 - [x] galeprot_set_pbind
-- [ ] galeprot_set_gbind - create!!
+- [x] galeprot_set_gbind - OK!!
 - [x] galeprot_set_ibind
 - [x] galeprot_set_ebind
-- [ ] galeprot_set_sbind - create !!!
+- [x] galeprot_set_sbind - OK !!!
 - [ ] galeprot_fold_prepare  - check
 - [ ] galeprot_bind_prepare - check
 - [ ] galeprot_fold_unprepare CREATE EM!!!
