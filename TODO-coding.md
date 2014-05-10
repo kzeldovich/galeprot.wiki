@@ -13,10 +13,10 @@ Now we have to make our GALEprot API comply with the specification!
 - [ ] galeprot_set_seqarray - check it anyway
 - [ ] galeprot_set_bind_pairs - check it anyway
 - [x] galeprot_set_pfold
-- [ ] galeprot_set_gfold - create it!!!
+- [x] galeprot_set_gfold - OK!!!
 - [x] galeprot_set_ifold
-- [ ] galeprot_set_efold - create!!
-- [ ] galeprot_set_sfold - create!!
+- [x] galeprot_set_efold - OK!!
+- [x] galeprot_set_sfold - OK!!
 - [x] galeprot_set_pbind
 - [ ] galeprot_set_gbind - create!!
 - [x] galeprot_set_ibind
