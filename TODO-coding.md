@@ -10,8 +10,8 @@ Now we have to make our GALEprot API comply with the specification!
 - [x] galeprot_set_report_level - OK, just assignment is inside
 - [x] galeprot_set_output_fold - OK
 - [x] galeprot_set_output_bind - OK
-- [ ] galeprot_set_seqarray - check it anyway
-- [ ] galeprot_set_bind_pairs - check it anyway
+- [x] galeprot_set_seqarray - check it anyway
+- [x] galeprot_set_bind_pairs - check it anyway
 - [x] galeprot_set_pfold
 - [x] galeprot_set_gfold - OK!!!
 - [x] galeprot_set_ifold
