@@ -22,10 +22,10 @@ Now we have to make our GALEprot API comply with the specification!
 - [x] galeprot_set_ibind
 - [x] galeprot_set_ebind
 - [x] galeprot_set_sbind - OK !!!
-- [ ] galeprot_fold_prepare  - check
-- [ ] galeprot_bind_prepare - check
-- [ ] galeprot_fold_unprepare SEQARRAY !!??? what to do with it ?
-- [ ] galeprot_bind_unprepare !!!!??? kinda same question .....
+- [x] galeprot_fold_prepare  - check
+- [x] galeprot_bind_prepare - check
+- [x] galeprot_fold_unprepare SEQARRAY !!??? what to do with it ?
+- [x] galeprot_bind_unprepare !!!!??? kinda same question .....
 - [ ] galeprot_fold_compute POLISH FINISH ...
 - [ ] galeprot_bind_compute POLISH FINISH , NEW ALGO (KERNELS), SEQARRAY ISSUE!!!!!!!!
 - [x] galeprot_close - kinda fine
