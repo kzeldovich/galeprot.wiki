@@ -1,7 +1,7 @@
 ##### API overview
 GALEProt API defines a C structure `GALE_Data` that contains all required parameters and pointers GALEprot needs. All of the API functions require a pointer to `GALE_Data` strcut as a first argument, except for [`galeprot_init`](#void-galeprot_initgale_data-gd) and [`galeprot_close`](#void-galeprot_closegale_data-gd), which require pointer to pointer to `GALE_Data` strcut for allocation/deallocation purposes. All of the API functionality managed by the following list of API functions:
 
-- [**galeprot_init(GALE_Data **gd)**](#void-galeprot_initgale_data-gd)
+- [**galeprot_init(GALE_Data **gd, int deviceId)**](#void-galeprot_initgale_data-gd)
 - [**galeprot_load_forcefield(GALE_Data *gd, const char *fname)**](#void-galeprot_load_forcefieldgale_data-gd-const-char-fname)
 - [**galeprot_load_contactmap(GALE_Data *gd, const char *fname, int num_conf)**](#void-galeprot_load_contactmapgale_data-gd-const-char-fname-int-num_conf)
 - [**galeprot_load_bind_faces(GALE_Data *gd, const char *fname, int num_conf, int edge_len)**](#void-galeprot_load_bind_facesgale_data-gd-const-char-fname-int-num_conf-int-edge_len)
