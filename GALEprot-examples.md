@@ -27,7 +27,11 @@ First example provided with the `main.cpp` program, is a simple demonstration of
 
 ```
 
-Given the `num_conf == num_conf_bind`, program proceeds with the reading of the input files. Reading files with sequences and pair of proteins to bind is done by simple C-style functions. Then program allocates some of the output arrays on the host. Going further, program loads the given task's "constants", such as the force field, contact maps for a given number of lattice proteins conformations and indexes of the residues located on the lattice cubes, representing protein conformations. This loading is done by the functions provided in the API, and they handle all the allocations and boundary checks inside.
+Given the `num_conf == num_conf_bind`, program proceeds with the reading of the input files. Reading files with sequences and pair of proteins to bind is done by simple C-style functions. Then program allocates some of the output arrays on the host. Going further, program loads the given task's "constants", such as the force field, contact maps for a given number of lattice proteins conformations and indexes of the residues located on the lattice cubes, representing protein conformations. This loading is done by the functions provided in the API, and they handle all the allocations and boundary checks inside. In the next step, program sets size of the chunks for folding and binding, that will be processed by the GPU in a single iteration. Setting these chunk sizes must precede allocations of temporary device arrays, because their size is determined by the fold and bind work sizes. Also host allocated arrays with sequences, binding pairs and arrays for folding/binding output must be connected with the internal API structure, which is done by the following block of `_set_` functions. After that program allocates all internal device arrays with the `_prepare` function
+
+
+
+Next block of "set" functions deals exactly with this - it "connects" host output arrays with 
 
 
 The two examples supplied with GALEprot demonstrate how to use it to fold lattice proteins (calculate the average folding free energy and probability to be in the native state as function of temperature), and design lattice proteins with desired stability.
