@@ -1,17 +1,28 @@
-First example provided with the `main.cpp` program, is a simple demonstration of GALEprot capabilities. Compilation of the source code is performed with the simple `compile.sh` script and the resulting executable placed in a `build/` folder. Program takes several command line arguments:
+First example provided with the `main.cpp` program, is a simple demonstration of GALEprot capabilities. Compilation of the source code is performed with the simple `compile.sh` script and the resulting executable placed in a `build/` folder. Program takes 12 command line arguments:
 ```C++
+    // name of the file with the force field 
     char *f_field_fname = argv[1];
+    // name of the file with the contact maps
     char *str_file_name = argv[2];
-    if (sscanf(argv[3],"%d",&num_conf) != 1) { fprintf(stderr, "3rd arg is NumConf as int\n"); exit(1); }
+    // number of conformations (contact maps) 
+    if (sscanf(argv[3],"%d",&num_conf) != 1) //failure exit ...
+    // name of the file with the face residues (same indexing as for cont. maps)
     char *faces_b_fname = argv[4];
-    if (sscanf(argv[5],"%d",&num_conf_bind) != 1) { fprintf(stderr, "5rd arg is NumConfBind as int\n"); exit(1); }
-    if (sscanf(argv[6],"%d",&edge_len) != 1) { fprintf(stderr, "6rd arg is EdgeLen as int\n"); exit(1); }
-    // in/out stuff ...
+    // number of conformations in a faces file  
+    if (sscanf(argv[5],"%d",&num_conf_bind) != 1) // failure exit ...
+    // residues on the protein lattice's edge 
+    if (sscanf(argv[6],"%d",&edge_len) != 1) // failure exit ...
+    // name of the file with sequences to fold
     char *seq_file_name = argv[7];
-    if (sscanf(argv[8],"%d",&fold_wsize) != 1) { fprintf(stderr, "8th arg is FoldChunkSize as int\n"); exit(1); }
+    // number of sequences being folded per GPU iteration  
+    if (sscanf(argv[8],"%d",&fold_wsize) != 1) // failure exit
+    // name of the file with the indexes of proteins to be bound (in native states) 
     char *bind_filename = argv[9];
-    if (sscanf(argv[10],"%d",&bind_wsize) != 1) { fprintf(stderr, "10th arg is BindChunkSize as int\n"); exit(1); }
+    // number of sequences being bound per GPU iteration  
+    if (sscanf(argv[10],"%d",&bind_wsize) != 1) // failure exit
+    // name of the file with folding output  
     char *fold_out_fname = argv[11];
+    // name of the file with binding output  
     char *bind_out_fname = argv[12];
 
 ```
