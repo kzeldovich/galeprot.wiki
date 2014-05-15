@@ -27,7 +27,7 @@ First example provided with the `main.cpp` program, is a simple demonstration of
 
 ```
 
-
+Given the `num_conf == num_conf_bind`, program proceeds with the reading of the input files. Reading files with sequences and pair of proteins to bind is done by simple C-style functions. Then program allocates some of the output arrays on the host. Going further, program loads the given task's "constants", such as the force field, contact maps for a given number of lattice proteins conformations and indexes of the residues located on the lattice cubes, representing protein conformations. This loading is done by the functions provided in the API, and they handle all the allocations and boundary checks inside.
 
 
 The two examples supplied with GALEprot demonstrate how to use it to fold lattice proteins (calculate the average folding free energy and probability to be in the native state as function of temperature), and design lattice proteins with desired stability.
