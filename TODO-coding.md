@@ -1,7 +1,7 @@
 Now we have to make our GALEprot API comply with the specification!
 
 
-- [x] galeprot_init - choosing a device??? cudaSetDevice(argv) or whatever  ...
+- [x] galeprot_init - choosing a device??? cudaSetDevice(argv) or whatever  ... **KZ galeprot_init( gd, device_id); define constant GALEPROT_DEVICE_AUTO (=-1, force choose device number zero). In default reporting mode, print list of devices on the system**
 - [x] galeprot_load_forcefield - new file format; requires 400 entries exactly. MJ[i,20]=0
 - [x] galeprot_load_contactmap - simplify, comply with API.  Our API isn't about reading files ...
 - [x] galeprot_load_bind_faces - simplify, comply with API.  Our API isn't about reading files ...
@@ -24,7 +24,7 @@ Now we have to make our GALEprot API comply with the specification!
 - [x] galeprot_set_sbind - OK !!!
 - [x] galeprot_fold_prepare  - check
 - [x] galeprot_bind_prepare - check
-- [x] galeprot_fold_unprepare SEQARRAY !!??? what to do with it ?
+- [x] galeprot_fold_unprepare SEQARRAY !!??? what to do with it ? **KZ free the array on device, do not do anything to host array; TO DISCUSS: set gd-pointer to host seqarray to NULL? Must make sure that fold_compute fails is fold_prepare has not been called, and consider sequences of fold_prepare and fold_unprepare**
 - [x] galeprot_bind_unprepare !!!!??? kinda same question .....
 - [x] galeprot_fold_compute POLISH FINISH ...
 - [x] galeprot_bind_compute POLISH FINISH , NEW ALGO (KERNELS), SEQARRAY ISSUE!!!!!!!!
