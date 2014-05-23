@@ -9,5 +9,7 @@ device | sequence | performance | contacts | L(L-1)/2
 --- | --- | --- | --- | ---
 Tesla K20 | 64-mer | 106kfps | 961 | 2016
 GeForce GTX 660 | 64-mer | 45kfps | 961 | 2016
+Tesla K20 | 125-mer | 31kfps | 3782 | 7750
+GeForce GTX 660 | 125-mer | 5kfps | 3782 | 7750
 
 (add plot here)
