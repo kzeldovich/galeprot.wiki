@@ -10,3 +10,9 @@ See following plot for the hardware comparison.
 |GeForce GTX 660 | 64-mer | 45kfps |
 
 (add plot here)
+
+
+Markdown | Less | Pretty
+--- | --- | ---
+*Still* | `renders` | **nicely**
+1 | 2 | 3
