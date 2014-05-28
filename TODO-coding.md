@@ -33,17 +33,10 @@ Now we have to make our GALEprot API comply with the specification!
 
 First iteration list is motley done by now. Second TODO list is for sm_20 support. We'll write down CUDA kernels currently using sm_30 features, which therefore needs to be rewritten for sm_20 architecture:
 
-- [ ] lock();
-- [ ] unlock();
-- [ ] kernel_convert_seq_lut_v2();
 - [ ] sub_exp_reduction();
 - [ ] experimental_reduction2D();
 - [ ] min_reduction2D_unified();
 - [ ] min_reduction2D_oneblockx();
-- [ ] kernel_invert_Z();
-- [ ] get_seq_pairwise_vector();
-- [ ] get_binding_spectra_coords();
-- [ ] get_binding_spectra_coords_FF();
 - [ ] combine_spectra_skeleton_seqseq();
 - [ ] combine_spectra_skeleton_seqseq_FF();
 - [ ] min_reduction2D_144();
