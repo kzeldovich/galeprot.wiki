@@ -10,7 +10,7 @@ device | sequence | performance | contacts | L(L-1)/2
 Tesla | 27-mer | 331.68kfps | 156 | 351
 GeForce | 27-mer | 170.47kfps | 156 | 351
 Intel Xeon (1 core)  | 27-mer | 0.63kfps | 156 | 351
-Intel Xeon (4 cores openMP)  | 27-mer | XX.XXkfps | 156 | 351
+Intel Xeon (4 cores openMP)  | 27-mer | 2.39kfps | 156 | 351
 Tesla | 64-mer | 106kfps | 961 | 2016
 GeForce | 64-mer | 45.21kfps | 961 | 2016
 Intel Xeon (1 core)  | 64-mer | 0.26kfps | 961 | 2016
