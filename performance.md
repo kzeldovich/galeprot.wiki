@@ -33,5 +33,6 @@ GeForce = GeForce GTX 660
 Intel Xeon = Intel Xeon E5-1620 v2 CPU
 
 Data shown for CATH protein domains is of lengths 90-110  and is based on the 1644 structures.
+Beware, though, that CPU version of the program has some problems with the convergence, because there is no Emin cancellation in the Pnat computations!
 
 (add plot here)
