@@ -17,8 +17,8 @@ Intel Xeon (1 core)  | 64-mer | 0.26kfps | 961 | 2016
 Intel Xeon (4 cores openMP)  | 64-mer | 0.92kfps | 961 | 2016
 Tesla | 125-mer | 30.89kfps | 3782 | 7750
 GeForce | 125-mer | 12.46kfps | 3782 | 7750
-Intel Xeon (1 core)  | 125-mer | 12.46kfps | 3782 | 7750
-Intel Xeon (4 cores openMP)  | 125-mer | 12.46kfps | 3782 | 7750
+Intel Xeon (1 core)  | 125-mer | YY.YYkfps | 3782 | 7750
+Intel Xeon (4 cores openMP)  | 125-mer | YY.YYkfps | 3782 | 7750
 
 
 Here we use following notations:
