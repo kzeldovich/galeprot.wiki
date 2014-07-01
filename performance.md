@@ -20,7 +20,7 @@ GeForce | 125-mer | 12.46kfps | 3782 | 7750
 Intel Xeon (1 core)  | 125-mer | 0.12kfps | 3782 | 7750
 Intel Xeon (4 cores openMP)  | 125-mer | 0.47kfps | 3782 | 7750
 Tesla | CATH | 111.23kfps | 5653 | 5995
-GeForce | CATH | EEEkfps | 5653 | 5995
+GeForce | CATH | 46.71kfps | 5653 | 5995
 Intel Xeon (1 core)  | CATH | 0.23kfps | 5653 | 5995
 Intel Xeon (4 cores openMP)  | CATH | 0.86kfps | 5653 | 5995
 
