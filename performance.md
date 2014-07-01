@@ -19,8 +19,10 @@ Tesla | 125-mer | 30.89kfps | 3782 | 7750
 GeForce | 125-mer | 12.46kfps | 3782 | 7750
 Intel Xeon (1 core)  | 125-mer | 0.12kfps | 3782 | 7750
 Intel Xeon (4 cores openMP)  | 125-mer | 0.47kfps | 3782 | 7750
-
-
+Tesla | 90-110 | 111.23kfps | 5653 | 5995
+GeForce | 90-110 | EEEkfps | 5653 | 5995
+Intel Xeon (1 core)  | 90-110 | EEEkfps | 5653 | 5995
+Intel Xeon (4 cores openMP)  | 90-110 | EEEkfps | 5653 | 5995
 Here we use following notations:
 
 Tesla = Tesla K20c (ECC mode on)
