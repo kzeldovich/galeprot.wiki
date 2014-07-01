@@ -22,7 +22,7 @@ Intel Xeon (4 cores openMP)  | 125-mer | 0.47kfps | 3782 | 7750
 Tesla | CATH | 111.23kfps | 5653 | 5995
 GeForce | CATH | EEEkfps | 5653 | 5995
 Intel Xeon (1 core)  | CATH | EEEkfps | 5653 | 5995
-Intel Xeon (4 cores openMP)  | CATH | EEEkfps | 5653 | 5995
+Intel Xeon (4 cores openMP)  | CATH | 0.86kfps | 5653 | 5995
 
 Here we use following notations:
 
