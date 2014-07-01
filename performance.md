@@ -5,14 +5,6 @@ The typical performance of GALEprot while folding 64-mer lattice proteins, assum
 Typical binding performance for binding 4*4*4 proteins in their native conformations is ~2800kbps (1000 binding pairs per second).
 See following plot for the hardware comparison.
 
-Here we use following notations:
-
-Tesla = Tesla K20c (ECC mode on)
-
-GeForce = GeForce GTX 660
-
-Intel Xeon = Intel Xeon E5-1620 v2 CPU
-
 device | sequence | performance | contacts | L(L-1)/2
 --- | --- | --- | --- | ---
 Tesla | 27-mer | 331.68kfps | 156 | 351
@@ -27,5 +19,14 @@ Tesla | 125-mer | 30.89kfps | 3782 | 7750
 GeForce | 125-mer | 12.46kfps | 3782 | 7750
 Intel Xeon (1 core)  | 125-mer | 12.46kfps | 3782 | 7750
 Intel Xeon (4 cores openMP)  | 125-mer | 12.46kfps | 3782 | 7750
+
+
+Here we use following notations:
+
+Tesla = Tesla K20c (ECC mode on)
+
+GeForce = GeForce GTX 660
+
+Intel Xeon = Intel Xeon E5-1620 v2 CPU
 
 (add plot here)
