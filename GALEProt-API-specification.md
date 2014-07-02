@@ -42,7 +42,7 @@ C L -2.33
 I R -1.50
 ...
 ```
-The first two columns are space separated amino acid types, and the third column is the energy of a given pair. The force field must be symmetric, so that e.g. `C L` and `L C` pairs have the same interaction energy. However, there must be 400 lines in the file, covering all possible amino acid pairs. This function also introduces 21st "amino acid". The function also allocates the memory for the force field on both host and device, and copies the force field to device memory. The function does not check is the provided force field makes sense, so it is user's responsibility to ensure it is the case. 
+The first two columns are space separated amino acid types, and the third column is the energy of a given pair. The force field must be symmetric, so that e.g. `C L` and `L C` pairs have the same interaction energy. However, there must be 400 lines in the file, covering all possible amino acid pairs. This function also introduces gap as 21st amino acid, that does not interact with any actual amino acid (=0.0). The function also allocates the memory for the force field on both host and device, and copies the force field to device memory. The function does not check is the provided force field makes sense, so it is user's responsibility to ensure it is the case. 
 
 [Back to API overview](#api-overview)
 
