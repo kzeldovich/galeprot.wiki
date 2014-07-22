@@ -36,3 +36,6 @@ Data shown for CATH protein domains is of lengths 90-110  and is based on the 16
 Beware, though, that CPU version of the program has some problems with the convergence, because there is no Emin cancellation in the Pnat computations!
 
 (add plot here)
+
+
+Binding performance notes: Konstantin's serial CPU implementation of binding achieves ~67 kbps (look for cpu-bind folder), while our fastest GPU version achieves 4,5 Mbps using Tesla K20 - speed up is around 70 times! One must note that cpu-bind might not perform Pbind calculation or something else, so the result is a bit biased in cpu's favor. Nevertheless we'll report "almost 2 magnitudes faster performance".
