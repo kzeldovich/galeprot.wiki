@@ -33,7 +33,7 @@ GALEProt API defines a C structure `GALE_Data` that contains all required parame
 
 
 ##### `void galeprot_init(GALE_Data **gd, int deviceId)`
-This function intitalizes the GALEProt library and must be called only once, before any other GALEProt calls. This function allocates an instance of `gd` structure and checks if there is a compatible nvidia GPU available. User must provide a `deviceId` for initialization, in most cases it must be `0`, check more on your hardware if you have more than 1 CUDA enabled GPUs. [Back to API overview](#api-overview)
+This function intitalizes the GALEProt library and must be called only once, before any other GALEProt calls. This function allocates an instance of `gd` structure and checks if there is a compatible nvidia GPU available. `deviceID` is the ID of the NVIDIA device to be used by GaleProt. In most cases it must be `0` (the first device on the system). Check the output of `nvidia-smi` command if you have more than one CUDA-enabled GPUs. [Back to API overview](#api-overview)
 
 ##### `void galeprot_load_forcefield(GALE_Data *gd, const char *fname)`
 This function loads a matrix of pairwise interaction energies between the 20 amino acid types ([MJ96 matrix](http://www.sciencedirect.com/science/article/pii/S002228369690114X) for example). The second argument of the function is the file name to load the force field from. The following 3 column file format is expected:
