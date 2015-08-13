@@ -11,5 +11,5 @@ GALEprot (GPU Accelerated Lattice Evolution of Proteins) is a library that uses 
 [Examples](https://github.com/kzeldovich/galeprot/wiki/GALEprot-examples)
 
 **Reference:**
-
-S.V. Venev, K.B. Zeldovich, _Massively parallel protein threading using GPU_, in preparation.
+Massively parallel sampling of lattice proteins reveals foundations of thermal adaptation
+Sergey V. Venev and Konstantin B. Zeldovich, J. Chem. Phys., 143, 055101 (2015), DOI:http://dx.doi.org/10.1063/1.4927565
